@@ -10,7 +10,12 @@ do
         __irisEnv = envOrErr
         local existing = rawget(__irisEnv, "Iris")
         if existing ~= nil then
-            return existing
+            pcall(function()
+                if type(existing.Shutdown) == "function" then
+                    existing.Shutdown()
+                end
+            end)
+            __irisEnv.Iris = nil
         end
     end
 end
